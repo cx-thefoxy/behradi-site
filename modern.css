@@ -212,3 +212,61 @@ button, .button { min-height:44px; touch-action:manipulation; }
 .xcard.x-room img { object-fit:cover; }
 .xcard h2 { margin:8px 0 0; font-size:1.7rem; }
 @media (max-width:620px) { .xhub { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; } .xcard { border-width:0; padding:7px 7px 10px; } .xcard img { height:110px; } .xcard h2 { font-size:1.15rem; } .xcard span { font-size:.8rem; } }
+
+/* ===== fixes: tags, snow, presents, fields ===== */
+/* vertical text: padding-top must clear the punched hole */
+header nav a, header nav a[aria-current] { padding:26px 8px 14px; transform:rotate(1.2deg); }
+header nav a:nth-child(even) { transform:rotate(-1.2deg); }
+header nav { gap:14px; }
+/* snow falls on the desk, behind the paper, so it never covers text */
+.snow { z-index:-1; }
+
+/* presents: two paper cards per row, handwritten, taped like the photos */
+main .presents { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; padding-top:8px; }
+@media (min-width:621px) { main .presents { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+main .presents button { position:relative; min-width:0; min-height:140px; padding:18px 10px 12px; border-radius:2px; background:#fff; box-shadow:0 8px 18px rgba(0,0,0,.18); transform:rotate(-1.5deg); }
+main .presents button:nth-child(even) { transform:rotate(1.5deg); }
+main .presents button::before { content:""; position:absolute; top:-10px; left:32%; width:36%; height:20px; background:rgba(214,196,150,.7); transform:rotate(-4deg); }
+main .presents .open span { display:block; font:700 1.4rem/1.25 Hand,Vz,cursive; color:#17110a; overflow-wrap:anywhere; }
+
+/* dropdowns and fields: paper, not the grey browser default */
+main select, main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), main textarea:not(.paper) { border:1px solid #cbbd9c; border-radius:8px; background-color:#fffdf7; color:#17110a; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+main select { appearance:none; -webkit-appearance:none; min-height:44px; padding:8px 40px 8px 14px; font:700 1.3rem Hand,Vz,cursive; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3142f' stroke-width='2.5'/%3E%3C/svg%3E") right 14px center no-repeat, #fffdf7; }
+.picker button[aria-pressed="true"] { box-shadow:0 0 0 3px var(--red); }
+:is(a,button,select,input,textarea):focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+/* ===== Yalda and Bahargan ===== */
+.verse { max-width:520px; margin:8px 0 16px; padding:20px 14px; background:#fffef9; box-shadow:0 8px 18px rgba(0,0,0,.18); font-size:1.15rem; line-height:2.2; text-align:center; white-space:pre-line; }
+body[data-page="yalda"]::before { filter:brightness(.55) saturate(1.2); }
+body[data-page="yalda"] header::before { color:#fff; }
+.anar { position:relative; display:block; width:180px; aspect-ratio:1; border-radius:50% !important; background:radial-gradient(circle at 35% 30%,#e8495a,#a30f24 65%,#6d0715) !important; }
+.anar::before { content:""; position:absolute; left:38%; top:-9%; width:24%; height:14%; background:#8c0c1e; clip-path:polygon(0 0,25% 60%,50% 0,75% 60%,100% 0,85% 100%,15% 100%); }
+.anar i { position:absolute; width:11px; height:13px; border-radius:50%; background:#ff6b7c; box-shadow:inset -2px -3px 0 #c11f36; }
+.blossoms { position:relative; max-width:420px; aspect-ratio:4/5; margin:8px 0; cursor:pointer; background:linear-gradient(#5a3a24,#5a3a24) 50% 100%/7% 55% no-repeat, radial-gradient(ellipse 48% 34% at 50% 34%,#a9c98a 0 98%,transparent), #e8f3f7; border:10px solid #fff; box-shadow:0 14px 24px rgba(0,0,0,.25); }
+.blossoms i { position:absolute; width:20px; height:20px; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle,#f5c542 0 18%,#ffc1d3 22% 100%); }
+body .page a.door.yalda-door { background:radial-gradient(circle at 82% 50%,#b3142a 0 17%,transparent 18%), #241033; }
+body .page a.door.bahargan-door { background:radial-gradient(circle at 82% 50%,#ffc1d3 0 17%,transparent 18%), #2f6b45; }
+body .page a.door.yalda-door :is(h2,span), body .page a.door.bahargan-door :is(h2,span) { color:#fff; }
+@media (max-width:620px) { header { height:220px; } header::before { top:196px; } }
+body[data-page="yalda"] .stockings { display:none; }
+.anar { margin-top:26px; }
+main .wish-field, body[data-page="bahargan"] main textarea { display:block; width:100%; max-width:520px; box-sizing:border-box; padding:10px; margin-bottom:12px; font:inherit; }
+/* rendered scenes, framed like the Christmas room */
+.scene { display:block; width:100%; max-width:640px; margin:10px 0 18px; box-sizing:border-box; border:8px solid #4d2f1a; box-shadow:0 14px 24px rgba(0,0,0,.3); }
+.blossoms { aspect-ratio:4/3; max-width:640px; background:url(images/garden-bahar.jpg) center/cover; box-sizing:border-box; border:8px solid #4d2f1a; }
+body .page a.door.yalda-door { background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 70%), url(images/room-yalda.jpg) center 70%/cover; }
+body .page a.door.bahargan-door { background:linear-gradient(90deg,rgba(0,0,0,.65),transparent 70%), url(images/garden-bahar.jpg) center 40%/cover; }
+/* step-inside scenes */
+.world { position:relative; overflow:hidden; max-width:640px; aspect-ratio:4/3; margin:10px 0 18px; border:8px solid #4d2f1a; box-sizing:border-box; touch-action:pan-y; isolation:isolate; }
+.world img { width:100%; height:100%; object-fit:cover; scale:1.12; transition:translate .4s ease-out, scale 1.2s ease; }
+.world .go { position:absolute; bottom:10px; right:10px; z-index:2; }
+.world.full { position:fixed; inset:0; z-index:30; width:100%; max-width:none; height:100dvh; aspect-ratio:auto; margin:0; border:0; touch-action:none; }
+.world.full img { scale:1.3; width:160%; max-width:none; margin-left:-30%; }
+/* lift the page layers so the full-screen scene covers the header */
+body.inside main { z-index:30; } body.inside main .list { transform:none; }
+.air { position:absolute; inset:0; pointer-events:none; }
+.air i { position:absolute; top:-6%; width:12px; height:8px; border-radius:80% 10%; background:#ffd3df; animation:drift linear infinite; }
+.air.yalda i { top:105%; width:4px; height:4px; border-radius:50%; background:#ffc766; box-shadow:0 0 8px 2px #ff9a2e; animation-name:rise; }
+@keyframes drift { to { top:106%; transform:translateX(80px) rotate(540deg); } }
+@keyframes rise { to { top:20%; transform:translateX(30px); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .air { display:none; } }

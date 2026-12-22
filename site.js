@@ -23,9 +23,12 @@
   const today = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const inSeason = xmas.auto && (xmas.from <= xmas.to ? today >= xmas.from && today <= xmas.to : today >= xmas.from || today <= xmas.to);
 
+  // Christmas and Yalda stay until the end of spring (June 21); after that Bahargan, until December.
+  const winter = today >= "12-01" || today <= "06-21";
+  const tabs = [...(winter || page === "christmas" ? [["christmas", "christmas.html", "Christmas"]] : []), ...(winter || page === "yalda" ? [["yalda", "yalda.html", "Yalda"]] : []), ...(!winter || page === "bahargan" ? [["bahargan", "bahargan.html", "Bahargan"]] : [])];
   const header = document.querySelector("header");
   const nav = el("nav");
-  for (const [key, href, label] of [["home", "index.html", "Home"], ["favorites", "favorites.html", "Favorites"], ["music", "music.html", "Music"], ...(inSeason || page === "christmas" ? [["christmas", "christmas.html", "Christmas"]] : [])]) {
+  for (const [key, href, label] of [["home", "index.html", "Home"], ["favorites", "favorites.html", "Favorites"], ["music", "music.html", "Music"], ...tabs]) {
     nav.append(el("a", { href, textContent: label, ariaCurrent: key === page ? "page" : null }));
   }
   header.append(nav);
@@ -67,7 +70,9 @@
         el("p", { textContent: S.bio })),
       door("favorites.html", "Favorites", lists.slice(0, 3).map((l) => l.title).join(", ") || "Nothing yet"),
       door("music.html", "Music", S.songs.length ? "Songs I keep playing" : "Nothing yet"),
-      inSeason && el("a", { className: "panel door tone tree-door", href: "christmas.html" }, el("h2", { textContent: "Christmas" }), el("span", { textContent: "Write me a letter" }))));
+      ...[["christmas", "Christmas", "Write me a letter"], ["yalda", "Yalda", "فال حافظ و انار"], ["bahargan", "Bahargan", "شکوفه‌ای به درخت بزن"]]
+        .filter(([key]) => (key === "bahargan") !== winter)
+        .map(([key, title, text]) => el("a", { className: `panel door tone tree-door ${key}-door`, href: `${key}.html${location.search}` }, el("h2", { textContent: title }), el("span", { textContent: text })))));
     const face = main.querySelector(".face img");
     taps(face, 5, () => { if (S.pfp2) face.src = face.src.endsWith(S.pfp) ? S.pfp2 : S.pfp; window.egg("face"); });
     taps(main.querySelector(".banner"), 3, () => window.egg("banner"));
@@ -119,5 +124,5 @@
     const size = 3 + Math.random() * 5;
     document.body.append(el("i", { className: "snow", ariaHidden: "true", style: `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s` }));
   }
-  window.christmas?.({ inSeason, toast });
+  window.christmas?.({ inSeason: winter, toast });
 })();
