@@ -1,0 +1,12 @@
+.hatted { position:relative; }
+.hatted .hat { position:absolute; width:1.05em; left:-.34em; top:-.34em; transform:rotate(-17deg); pointer-events:none; }
+.stockings img { display:block; width:100%; filter:drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.stockings { position:absolute; top:0; right:14px; display:flex; gap:0; }
+.stockings span { display:block; width:52px; transform-origin:55% 0; }
+.stockings span:nth-child(2) { margin-top:-3px; width:56px; }
+.stockings .swing { animation:swing 1.4s ease-out; }
+@keyframes swing { 20% { transform:rotate(12deg); } 45% { transform:rotate(-8deg); } 70% { transform:rotate(4deg); } }
+main { position:relative; }
+main > .stockings { top:0; right:18px; }
+@media (min-width:621px) { .who .stockings { right:28px; gap:10px; } .who .stockings span { width:84px; } }
+@media (prefers-reduced-motion:reduce) { .stockings .swing { animation:none; } }
