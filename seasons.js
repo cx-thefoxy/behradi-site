@@ -15,17 +15,15 @@
       ["wish", "Wish", "آرزوی بهاری بنویس", icon('<path d="M12 24h76v54H12z" fill="#fffaf0" stroke="#2f6b45" stroke-width="4"/><path d="M12 24l38 30 38-30" fill="none" stroke="#2f6b45" stroke-width="4"/>')]],
   }[page];
   if (!PARTS) return;
-  // A scene you can step into: full screen, drag or tilt the phone to look around, petals or embers in the air.
+  // A living scene: it shifts a little with touch or tilt, with petals or embers in the air.
   const world = () => {
     const img = el("img", { src: page === "yalda" ? "images/room-yalda.jpg" : "images/garden-bahar.jpg", alt: "", draggable: false });
     const air = el("div", { className: `air ${page}` }, ...Array.from({ length: 28 }, () => el("i", { style: `left:${Math.random() * 100}%;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s;scale:${0.4 + Math.random()}` })));
-    const go = el("button", { type: "button", className: "go", textContent: "برو داخل" });
-    const box = el("div", { className: "world" }, img, air, go);
-    const look = (x, y) => { const k = box.classList.contains("full") ? 1 : 0.25; img.style.translate = `${-x * 22 * k}% ${-y * 5 * k}%`; };
+    const box = el("div", { className: "world" }, img, air);
+    const look = (x, y) => { const k = 0.25; img.style.translate = `${-x * 22 * k}% ${-y * 5 * k}%`; };
     const clamp = (n) => Math.max(-1, Math.min(1, n));
     box.onpointermove = (e) => { const r = box.getBoundingClientRect(); look(clamp(((e.clientX - r.left) / r.width) * 2 - 1), clamp(((e.clientY - r.top) / r.height) * 2 - 1)); };
     addEventListener("deviceorientation", (e) => { if (e.gamma != null) look(clamp(e.gamma / 25), clamp((e.beta - 45) / 30)); });
-    go.onclick = () => { const full = box.classList.toggle("full"); go.textContent = full ? "بیرون بیا" : "برو داخل"; document.body.classList.toggle("inside", full); look(0, 0); };
     return box;
   };
   const name = page === "yalda" ? "Yalda" : "Bahargan";
@@ -54,10 +52,14 @@
     const fal = el("button", { type: "button", textContent: "فال بگیر", onclick: () => { last = pick(HAFEZ.filter((v) => v !== last)); verse.textContent = last; } });
     const count = fa("روی انار بزن و دانه جمع کن.");
     let seeds = 0;
-    const anar = el("button", { type: "button", className: "anar", ariaLabel: "انار", onclick: () => { seeds += 1; count.textContent = `${seeds.toLocaleString("fa-IR")} دانه`; anar.append(el("i", { style: `left:${20 + Math.random() * 60}%;top:${30 + Math.random() * 50}%` })); if (seeds > 60) anar.querySelector("i").remove(); } });
+    const anar = el("button", { type: "button", className: "anar", ariaLabel: "انار", onclick: () => { seeds += 1; count.textContent = `${seeds.toLocaleString("fa-IR")} دانه`; anar.animate([{ scale: 1 }, { scale: 0.96 }, { scale: 1 }], 180); } });
+    // Real photo from Wikimedia Commons; the drawn pomegranate stays if it cannot load.
+    const PHOTO = "Pomegranate_(opened).jpg";
+    const credit = el("a", { className: "credit", href: `https://commons.wikimedia.org/wiki/File:${PHOTO}`, textContent: "Photo: Iifar, Wikimedia Commons", hidden: true });
+    anar.append(el("img", { src: `https://commons.wikimedia.org/wiki/Special:FilePath/${PHOTO}?width=960`, alt: "", draggable: false, onload: () => { anar.classList.add("photo"); credit.hidden = false; }, onerror: (e) => e.target.remove() }));
     header(titleOf(), "شب یلدا مبارک. بلندترین شب سال، کنار هم.");
     only("fal", section("Fal-e Hafez", world(), verse, fal));
-    only("anar", section("Anar", anar, count));
+    only("anar", section("Anar", anar, count, credit));
   }
 
   if (page === "bahargan") {
