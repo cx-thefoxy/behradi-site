@@ -275,3 +275,10 @@ body.inside main { z-index:30; } body.inside main .list { transform:none; }
 .anar img { display:none; }
 .anar.photo img { display:block; width:100%; height:100%; object-fit:cover; }
 .credit { display:block; font-size:.75rem; margin-top:6px; }
+/* no winter decorations on the spring pages */
+body[data-page="bahargan"] :is(.stockings,.snow,.hat) { display:none; }
+/* phones: smaller stockings so they never sit on the page title */
+@media (max-width:620px) { .stockings { scale:.6; transform-origin:top right; translate:0 -10px; } }
+.tafsir { max-width:520px; margin-bottom:14px; line-height:2; }
+.tafsir:empty { display:none; }
+body[data-page="yalda"] main :is(input,textarea) { display:block; width:100%; max-width:520px; box-sizing:border-box; padding:10px; margin-bottom:12px; font:inherit; }

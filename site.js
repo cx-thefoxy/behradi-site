@@ -70,7 +70,7 @@
         el("p", { textContent: S.bio })),
       door("favorites.html", "Favorites", lists.slice(0, 3).map((l) => l.title).join(", ") || "Nothing yet"),
       door("music.html", "Music", S.songs.length ? "Songs I keep playing" : "Nothing yet"),
-      ...[["christmas", "Christmas", "Write me a letter"], ["yalda", "Yalda", "فال حافظ و انار"], ["bahargan", "Bahargan", "شکوفه‌ای به درخت بزن"]]
+      ...[["christmas", "Christmas", "Write me a letter"], ["yalda", "Yalda", "فال حافظ و کارت تبریک"], ["bahargan", "Bahargan", "شکوفه‌ای به درخت بزن"]]
         .filter(([key]) => (key === "bahargan") !== winter)
         .map(([key, title, text]) => el("a", { className: `panel door tone tree-door ${key}-door`, href: `${key}.html${location.search}` }, el("h2", { textContent: title }), el("span", { textContent: text })))));
     const face = main.querySelector(".face img");
