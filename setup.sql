@@ -43,7 +43,7 @@ end $$;
 create function my_letter(p_key text)
 returns table (name text, message text, font text, gift text) language sql security definer set search_path = public as $$
   select l.name, l.message, l.font, l.gift from letters l
-  where l.key_hash = hash_key(p_key) and now() < l.opens_at
+  where l.key_hash = hash_key(p_key) order by l.opens_at desc limit 1
 $$;
 
 -- Everyone: only how many letters are on the tree.

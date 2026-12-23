@@ -112,17 +112,35 @@
       for (const d of [-1, 1]) { shape(g, `M120 190L${120 + d * 52} 168V210Z`, red(g, 60, 180)); shape(g, `M118 192L${120 + d * 22} 236L${120 + d * 36} 230Z`, "#8d0a11"); }
       oval(g, 120, 191, 13, 13, "#d3141f");
     },
-    tree(g) { const c = document.createElement("canvas"); window.drawTree(c); g.drawImage(c, 0, 0, 800, 1000, 24, 0, 192, 240); },
+    anar(g) { oval(g, 120, 140, 76, 72, "#c3122c"); shape(g, "M92 74L84 30L106 54L120 24L134 54L156 30L148 74Z", "#8c0c1e"); oval(g, 92, 114, 16, 20, "#f0606e"); },
+    melon(g) { shape(g, "M20 110H220C214 230 26 230 20 110Z", "#1d6e28"); oval(g, 120, 110, 100, 34, "#dfeeb4"); oval(g, 120, 108, 88, 27, "#e32234"); for (const x of [70, 100, 132, 165]) oval(g, x, 108 + (x % 3) * 5, 7, 9, "#220606"); },
+    samovar(g) { oval(g, 120, 150, 62, 62, "#d6a430"); shape(g, "M90 205H150L170 232H70Z", "#aa781e"); shape(g, "M96 70H144V95H96Z", "#aa781e"); oval(g, 120, 52, 42, 26, "#2a6e96"); shape(g, "M46 140H62V162H46ZM178 140H194V162H178Z", "#aa781e"); shape(g, "M108 110H122V190H108Z", "#ffe082"); },
+    ajil(g) { shape(g, "M30 120H210C204 220 36 220 30 120Z", "#286eaa"); for (let i = 0; i < 26; i++) oval(g, 50 + rnd() * 140, 92 + rnd() * 34, 16, 13, ["#d8a05a", "#825028", "#96b450", "#f0dcaa"][i % 4]); },
+    book(g) { shape(g, "M16 80L120 66L224 80V180L120 196L16 180Z", "#28785a"); shape(g, "M30 82L118 72V180L30 168Z", "#faeece"); shape(g, "M122 72L210 82V168L122 180Z", "#ecdcb8"); for (let y = 100; y < 160; y += 20) shape(g, `M44 ${y}H104V${y + 6}H44ZM136 ${y}H196V${y + 6}H136Z`, "#785a3c"); },
+    tree(g) { shape(g, "M105 195H135V232H105Z", "#6b3f1f"); for (const [y, w] of [[205, 96], [160, 78], [115, 60]]) shape(g, `M120 ${y - 85}L${120 + w} ${y}H${120 - w}Z`, "#1f7a34"); shape(g, "M120 6L130 30L156 32L136 48L142 74L120 60L98 74L104 48L84 32L110 30Z", "#f2c531"); [[92, 180, "#e32234"], [150, 186, "#2a8ad6"], [118, 150, "#f2c531"], [145, 130, "#e32234"], [102, 118, "#2a8ad6"], [122, 88, "#e32234"], [70, 196, "#f2c531"], [174, 196, "#e32234"]].forEach(([x, y, c]) => oval(g, x, y, 11, 11, c)); },
   };
 
+  // Turn a painted object into pixel art: shrink, hard edges, fewer colours, dark outline.
+  function pixelate(src) {
+    const n = 48, s = document.createElement("canvas"); s.width = s.height = n;
+    const g = s.getContext("2d"); g.drawImage(src, 0, 0, n, n);
+    const im = g.getImageData(0, 0, n, n), d = im.data, solid = [];
+    for (let i = 0; i < d.length; i += 4) { solid.push(d[i + 3] > 120); d[i + 3] = solid[i / 4] ? 255 : 0; for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, Math.round(d[i + k] / 40) * 40); }
+    solid.forEach((on, p) => { if (!on && [p - 1, p + 1, p - n, p + n].some((q) => solid[q])) d.set([28, 12, 24, 255], p * 4); });
+    g.putImageData(im, 0, 0);
+    const big = document.createElement("canvas"); big.width = big.height = 240;
+    const b = big.getContext("2d"); b.imageSmoothingEnabled = false; b.drawImage(s, 0, 0, 240, 240);
+    return big;
+  }
   const cache = {};
   window.sprite = function (name, variant = 0) {
-    if (name === "tree") return window.TREE_SRC;
+    // Hand-shaded pixel art for the objects people place and collect.
+    if (["anar", "melon", "samovar", "ajil", "book", "candle", "gift", "wreath", "sock", "cocoa", "cat", "candy", "tree"].includes(name)) return `images/px/${name}.png`;
     const key = name + variant;
     if (!cache[key]) {
       const c = document.createElement("canvas"); c.width = c.height = 240; seed = 11 + variant;
       (paint[name] || paint.gift)(c.getContext("2d"), variant);
-      cache[key] = c.toDataURL();
+      cache[key] = pixelate(c).toDataURL();
     }
     return cache[key];
   };

@@ -30,10 +30,16 @@
     tree.append(canvas, star);
     const SPOTS = [[160,88],[140,128],[178,140],[128,175],[190,192],[158,212],[110,240],[212,238],[150,256],[180,282],[96,292],[230,296],[128,306],[204,330],[72,332],[252,340],[160,340],[106,352],[168,168],[240,270],[86,262],[160,120]];
     const count = el("p");
+    let own = null, total = 0;
+    const reader = el("div", { className: "verse reader", dir: "auto", hidden: true });
+    const read = () => { if (!own) return; reader.hidden = false; reader.style.fontFamily = `'${own.font}'`; reader.replaceChildren(el("p", { textContent: `${own.name}:` }), el("p", { textContent: own.message }), el("button", { type: "button", textContent: "Close", onclick: () => { reader.hidden = true; } })); reader.scrollIntoView({ block: "center" }); };
+    const readBtn = el("button", { type: "button", textContent: "Read my letter", hidden: true, onclick: read });
     const hang = (n) => {
+      total = n;
       tree.querySelectorAll(".bauble").forEach((b) => b.remove());
-      SPOTS.slice(0, n).forEach(([x, y]) => {
-        const b = el("button", { type: "button", className: "bauble", ariaLabel: "A sealed letter", onclick: () => toast("A sealed letter. Only its writer can open it until Christmas.") });
+      SPOTS.slice(0, n).forEach(([x, y], i) => {
+        const b = el("button", { type: "button", className: "bauble", ariaLabel: "A sealed letter", onclick: () => (i === 0 && own ? read() : toast("A sealed letter. Only its writer can read it.")) });
+        if (i === 0 && own) b.classList.add("mine");
         b.style.left = `${x / 3.2}%`; b.style.top = `${(y * 0.82 + 10) / 4}%`; tree.append(b);
       });
       count.textContent = n ? `${n} sealed ${n === 1 ? "letter is" : "letters are"} on the tree.` : "No letters on the tree yet.";
@@ -62,8 +68,9 @@
     const state = el("p", { className: "hint", role: "status" });
     const form = el("form", { className: "wishform" },
       el("label", null, "Name", name), el("label", null, "Font", font), el("label", null, "Letter", message),
-      el("p", { textContent: "Put a gift in the envelope" }), picker, send, state);
+      el("p", { textContent: "Put a gift in the envelope" }), picker, send, state, readBtn, reader);
     function fill(l) {
+      own = l; readBtn.hidden = false; hang(Math.max(total, 1));
       name.value = l.name; message.value = l.message; font.value = l.font; choose(l.gift); font.onchange();
       send.textContent = "Save changes";
       state.textContent = "This is your letter. You can change it until Christmas, from this browser.";
@@ -109,13 +116,13 @@
     const room = el("div", { className: "room" });
     const backdrop = el("img", { className: "backdrop", alt: "", draggable: false });
     room.append(backdrop, el("span", { className: "fire" }));
-    const themes = { night: "Cozy night", day: "Snowy day", sunset: "Sunset" };
-    let theme = get("roomtheme", "night");
-    if (!themes[theme]) theme = "night";
+    const themes = { pixel: "Pixel night", night: "Cozy night", day: "Snowy day", sunset: "Sunset" };
+    let theme = get("roomtheme2", "pixel");
+    if (!themes[theme]) theme = "pixel";
     const pick = el("select", { ariaLabel: "Room theme" }, ...Object.entries(themes).map(([value, textContent]) => el("option", { value, textContent })));
-    const show = () => { backdrop.src = `images/room-${pick.value}.jpg`; };
+    const show = () => { backdrop.src = `images/room-${pick.value}.${pick.value === "pixel" ? "gif" : "jpg"}`; room.classList.toggle("pixel", pick.value === "pixel"); };
     pick.value = theme; show();
-    pick.onchange = () => { set("roomtheme", pick.value); show(); };
+    pick.onchange = () => { set("roomtheme2", pick.value); show(); };
     const looks = el("div", { className: "row" }, pick);
     let items = get("room", []), selected = -1;
     const remove = el("button", { type: "button", textContent: "Remove selected", disabled: true });

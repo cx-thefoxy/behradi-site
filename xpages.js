@@ -4,9 +4,9 @@
   const sections = [...main.querySelectorAll(":scope > section")];
   if (!sections.length) return;
   const pages = [
-    ["tree", "Tree", "Hang a letter for me", ["wish"], () => window.TREE_SRC],
+    ["tree", "Tree", "Hang a letter for me", ["wish"], () => window.sprite("tree")],
     ["presents", "Presents", "Open one, then the advent doors", ["presents", "advent"], () => window.sprite("gift")],
-    ["room", "Room", "Decorate it your way", ["room"], () => "images/room-night.jpg"],
+    ["room", "Room", "Decorate it your way", ["room"], () => "images/room-pixel.gif"],
     ["card", "Card", "Make one and save it", ["card"], () => window.sprite("sock")],
     ["games", "Games", "Catch gifts, take the quiz", ["game", "quiz"], () => window.sprite("candy")],
     ["secrets", "Secrets", "Easter eggs and more", [], () => window.sprite("cat")], // everything not listed above

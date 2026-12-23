@@ -33,7 +33,7 @@ body[data-page="home"] .page { grid-template-columns:repeat(12,1fr); gap:10px; }
 .page a.door:hover { box-shadow:none; transform:none; filter:brightness(1.25); }
 .page a.door h2, .page a.door > span, .page a.door:hover h2, .page a.door:hover > span { background:none; color:#fff; padding:0; }
 .page a.door h2 { font-size:clamp(1.7rem,5.5vw,3.6rem); }
-.page a.tree-door { grid-column:1/-1; min-height:300px; margin:0; padding:24px; clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 70%), url(images/room-night.jpg) center 60%/cover; }
+.page a.tree-door { grid-column:1/-1; min-height:300px; margin:0; padding:24px; clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 70%), url(images/room-pixel.gif) center 60%/cover; }
 .page .hatted .hat, .page a.door .hat { display:none; }
 .who .stockings { position:static; justify-content:flex-end; } .who .stockings span { width:44px; }
 .countdown { justify-content:flex-start; align-items:baseline; gap:18px; margin:18px 0; }
@@ -73,7 +73,7 @@ button, .button { border-radius:0; }
 /* placement */
 @media (min-width:621px) { .page .face { grid-row:2; } .page .who { grid-row:2; } }
 .page a.door { --tone:#3a3a3a; }
-.page a.door + a.door.tree-door { grid-column:1/-1; margin:0; padding:24px; background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 75%), url(images/room-night.jpg) center 62%/cover; clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); }
+.page a.door + a.door.tree-door { grid-column:1/-1; margin:0; padding:24px; background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 75%), url(images/room-pixel.gif) center 62%/cover; clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); }
 .items li:not(:has(img)) strong { font-size:1.25rem; overflow-wrap:normal; }
 .hatted .hat { display:none; }
 .countdown { flex-wrap:wrap; }
@@ -254,7 +254,7 @@ main .wish-field, body[data-page="bahargan"] main textarea { display:block; widt
 /* rendered scenes, framed like the Christmas room */
 .scene { display:block; width:100%; max-width:640px; margin:10px 0 18px; box-sizing:border-box; border:8px solid #4d2f1a; box-shadow:0 14px 24px rgba(0,0,0,.3); }
 .blossoms { aspect-ratio:4/3; max-width:640px; background:url(images/garden-bahar.jpg) center/cover; box-sizing:border-box; border:8px solid #4d2f1a; }
-body .page a.door.yalda-door { background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 70%), url(images/room-yalda.jpg) center 70%/cover; }
+body .page a.door.yalda-door { background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 70%), url(images/room-yalda.gif) center 70%/cover; }
 body .page a.door.bahargan-door { background:linear-gradient(90deg,rgba(0,0,0,.65),transparent 70%), url(images/garden-bahar.jpg) center 40%/cover; }
 /* step-inside scenes */
 .world { position:relative; overflow:hidden; max-width:640px; aspect-ratio:4/3; margin:10px 0 18px; border:8px solid #4d2f1a; box-sizing:border-box; touch-action:pan-y; isolation:isolate; }
@@ -282,3 +282,26 @@ body[data-page="bahargan"] :is(.stockings,.snow,.hat) { display:none; }
 .tafsir { max-width:520px; margin-bottom:14px; line-height:2; }
 .tafsir:empty { display:none; }
 body[data-page="yalda"] main :is(input,textarea) { display:block; width:100%; max-width:520px; box-sizing:border-box; padding:10px; margin-bottom:12px; font:inherit; }
+/* pixel art: keep the squares sharp and show the whole 2:1 scene */
+.scene.pixel, .room.pixel, .world:has(img[src$=".gif"]) img, body[data-page="yalda"] canvas.scene, .xcard img[src$=".gif"], .door { image-rendering:pixelated; }
+.world:has(img[src$=".gif"]) { aspect-ratio:2/1; }
+.world img[src$=".gif"] { scale:1; translate:none !important; }
+.room.pixel { aspect-ratio:2/1; }
+.room.pixel .fire { display:none; }
+/* pixel objects, Yalda games, SpongeBob gallery */
+.thing, .tray img, .xcard img[src^="data:"], .catch img { image-rendering:pixelated; }
+.xcard img[src$=".gif"], .xcard img[src$=".jpg"] { aspect-ratio:1; width:100%; object-fit:cover; }
+.gallery img { display:block; width:100%; margin-bottom:16px; border:8px solid #fff; box-sizing:border-box; box-shadow:0 10px 20px rgba(0,0,0,.25); }
+body[data-page="yalda"] .tray { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; } body[data-page="yalda"] .tray button { width:64px; padding:4px; } .tray button img { width:100%; }
+body[data-page="yalda"] .room { position:relative; } body[data-page="yalda"] .room .thing { position:absolute; translate:-50% -50%; touch-action:none; }
+.count { display:flex; gap:8px; justify-content:center; margin:0 0 18px; direction:ltr; } .count b { min-width:58px; padding:8px 4px; border-radius:8px; background:#2a1420; color:#ffe9b8; text-align:center; } .count span { display:block; font-size:1.5rem; } .count small { font-size:.7rem; }
+.catch { position:relative; overflow:hidden; height:340px; background:#251038; border:8px solid #4d2f1a; touch-action:none; }
+.catch img { position:absolute; top:-20%; width:18%; animation:fall 2.6s linear forwards; }
+@keyframes fall { to { top:105%; } }
+.thing, .tray img, .picker img, .catch img, .xcard img[src*="images/px/"] { image-rendering:pixelated; }
+body[data-page="yalda"] .xcard img[src*="images/px/"] { background:linear-gradient(#3a1630,#6b2a28); }
+.lang { position:fixed; left:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:40; min-width:56px; padding:10px 14px; border:2px solid #f2c85b; border-radius:999px !important; background:#2a1420 !important; color:#ffe9b8 !important; font-weight:700; }
+.bauble.mine { outline:3px solid #ffe27a; outline-offset:2px; }
+.bigtree canvas { image-rendering:pixelated; }
+.cardmaker label { display:block; max-width:520px; margin-bottom:10px; font-weight:700; } .cardmaker :is(input,textarea,select) { display:block; width:100%; box-sizing:border-box; margin-top:4px; }
+html[lang="fa"] main { font-family:Vz,sans-serif; }
